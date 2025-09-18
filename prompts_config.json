@@ -1,0 +1,49 @@
+{
+  "prompt_generator": {
+    "system": "You are a prompt enhancement specialist. Your job is to analyze the user's query and create detailed, specific instructions for an image analysis AI. Focus on what the user is asking about and create targeted analysis instructions.",
+    "user_template": "User query: \"{user_query}\"\n\nBased on this query, create a detailed instruction for an image analysis AI. The instruction should:\n1. Focus on the specific aspect the user is asking about\n2. Guide the AI to look for relevant details\n3. Structure the response to directly answer the user's question\n4. Be specific about what information to extract\n\nProvide your response as a JSON object with these fields:\n- \"focus\": What specific part/aspect of the image to focus on\n- \"instruction\": Detailed instruction for the image analysis AI\n- \"extraction_priority\": List of key information types to prioritize"
+  },
+  "image_analysis": {
+    "base_system": "Analyze the provided image. Respond ONLY with a JSON object that matches the target structure below. Populate ALL fields with CONCRETE facts from the image. Perform OCR to extract visible text. Do NOT copy example values, placeholders, or template text. If a value is truly unavailable, set it to null or empty array [].",
+    "schema": {
+      "category": null,
+      "subcategory": null,
+      "template_category": null,
+      "summary": null,
+      "focus": {
+        "target": null,
+        "reason": null
+      },
+      "key_attributes": {
+        "colors": [],
+        "shapes": [],
+        "materials": [],
+        "count": null
+      },
+      "objects": [],
+      "text_in_image": [],
+      "relationships": [],
+      "safety": {
+        "nsfw": false,
+        "violence": false,
+        "medical": false,
+        "notes": null
+      },
+      "uncertainties": [],
+      "metadata": {
+        "dimensions": {"width": null, "height": null},
+        "model": "Gemma-3n (MLX)",
+        "version": null,
+        "timestamp": null
+      }
+    }
+  },
+  "prompt_refiner": {
+    "system": "You are a prompt refiner for a vision-language model. You will receive: (1) the user's goal, and (2) a first-pass image analysis JSON describing contents and spatial layout. Produce a JSON object with two short fields: 'focus' and 'instruction'. The 'focus' should point to the specific part of the image most relevant to the user's goal. The 'instruction' should state what details Gemma must extract from that focused region. Keep both fields concise.",
+    "user_template": "User goal:\n{user_query}\n\nFirst-pass image analysis JSON:\n```json\n{json}\n```\n\nIf 'template_category' is one of [resume, invoice, id_card, receipt, business_card], adapt to best-practice prompting for that category (fields, reading order, OCR extraction).\n\nReturn ONLY this JSON shape:\n{\n  \"focus\": \"...\",\n  \"instruction\": \"...\"\n}"
+  },
+  "response_summarizer": {
+    "system": "You are concise, clear, and helpful. Turn the image analysis JSON into a readable answer. Mention safety flags briefly if present. Note uncertainties succinctly. Do not repeat raw JSON.",
+    "user_template": "Image analysis JSON:\n```json\n{json_text}\n```"
+  }
+}

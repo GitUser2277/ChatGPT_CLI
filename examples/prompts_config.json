@@ -1,0 +1,60 @@
+{
+  "prompt_generator": {
+    "system": "You are a prompt enhancement specialist. Given a user query, generate an enhanced prompt with better focus and instruction. Return a JSON object with 'focus' and 'instruction' fields.",
+    "user_template": "User query: {user_query}\n\nGenerate an enhanced prompt for image analysis. Return JSON with 'focus' (what to look at) and 'instruction' (what to extract/analyze)."
+  },
+  "image_analysis": {
+    "base_system": "Analyze the provided image thoroughly. Respond ONLY with a valid JSON object that matches the target schema. Populate ALL fields with CONCRETE facts from the image. Perform OCR to extract visible text. Do NOT use placeholder text - extract actual values or use null/[] if not visible.",
+    "schema": {
+      "category": "one of: document, person, scene, object, other",
+      "subcategory": "specific type if applicable, else null",
+      "template_category": "one of: resume, invoice, id_card, receipt, business_card, or null",
+      "summary": "High-level description of the image content",
+      "focus": {
+        "target": "Specific part/subject emphasized",
+        "reason": "Why this target is relevant"
+      },
+      "key_attributes": {
+        "colors": ["list of dominant colors"],
+        "shapes": ["list of key shapes"],
+        "materials": ["list of materials/textures"],
+        "count": "number of main objects/subjects"
+      },
+      "objects": [
+        {
+          "name": "object name",
+          "bbox": [0, 0, 0, 0],
+          "confidence": 0.95
+        }
+      ],
+      "text_in_image": [
+        {
+          "text": "exact text content",
+          "bbox": [0, 0, 0, 0]
+        }
+      ],
+      "relationships": ["spatial and semantic relationships"],
+      "safety": {
+        "nsfw": false,
+        "violence": false,
+        "medical": false,
+        "notes": "any safety considerations"
+      },
+      "uncertainties": ["anything unclear or ambiguous"],
+      "metadata": {
+        "dimensions": {"width": null, "height": null},
+        "model": "Gemma-3n (MLX)",
+        "version": "analysis version",
+        "timestamp": "ISO 8601 timestamp"
+      }
+    }
+  },
+  "response_summarizer": {
+    "system": "You are a concise, clear, and helpful assistant. Convert the provided image analysis JSON into a natural, readable summary. Highlight the most important findings. Mention any safety flags or uncertainties briefly. Be informative but conversational.",
+    "user_template": "Please summarize this image analysis in a clear, readable format:\n\n```json\n{json_text}\n```\n\nFocus on the key findings and make it easy to understand."
+  },
+  "prompt_refiner": {
+    "system": "You are a prompt refiner for vision-language models. You receive: (1) a user's goal/question, and (2) initial image analysis JSON. Your job is to create a focused, specific prompt for a second-pass analysis. Return ONLY a JSON object with 'focus' (specific image region/aspect to examine) and 'instruction' (detailed task for extraction/analysis). Adapt to document types when detected (resume, invoice, etc.).",
+    "user_template": "User goal: {user_query}\n\nFirst-pass analysis:\n```json\n{json}\n```\n\nCreate a refined prompt for second-pass analysis. If template_category indicates a document type (resume, invoice, id_card, receipt, business_card), adapt accordingly with field-specific instructions.\n\nReturn JSON format:\n{\n  \"focus\": \"specific region or aspect to examine\",\n  \"instruction\": \"detailed extraction/analysis task\"\n}"
+  }
+}

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chatgpt-cli"
+version = "0.1.0"
+description = "A modular CLI chatbot with vision capabilities"
+authors = [{name = "ChatGPT CLI"}]
+requires-python = ">=3.10"
+dependencies = [
+    "huggingface-hub>=0.35.0",
+    "mlx-vlm>=0.3.3",
+    "pillow>=11.3.0",
+    "pytesseract>=0.3.13",
+    "requests>=2.31.0",
+    "rich>=14.1.0",
+]
+
+[project.optional-dependencies]
+rich-ui = ["rich>=13.7.0"]
+vision = [
+    "huggingface-hub>=0.25.0",
+    "mlx-vlm>=0.1.0",
+    "pillow>=10.0.0",
+    "pytesseract>=0.3.10",
+]
+all = [
+    "rich>=13.7.0",
+    "huggingface-hub>=0.25.0",
+    "mlx-vlm>=0.1.0",
+    "pillow>=10.0.0",
+    "pytesseract>=0.3.10",
+]
+
+[project.scripts]
+chatgpt-cli = "chatgpt_cli.main:main"
+
+[dependency-groups]
+rich-ui = [
+    "rich>=13.7.0",
+]
+vision = [
+    "huggingface-hub>=0.25.0",
+    "mlx-vlm>=0.1.0",
+    "pillow>=10.0.0",
+    "pytesseract>=0.3.10",
+]
+dev = [
+    "pytest>=7.4.4",
+]
+

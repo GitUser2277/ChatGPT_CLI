@@ -1,0 +1,23 @@
+{
+  "llm": {
+    "base_url": "http://localhost:1234/v1",
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0.7,
+    "max_tokens": -1,
+    "timeout": 300
+  },
+  "vision": {
+    "model_id": "mlx-community/gemma-3n-E4B-it-4bit",
+    "max_tokens": 1200,
+    "temperature": 0.2,
+    "enable_ocr": true,
+    "max_retries": 2
+  },
+  "ui": {
+    "use_rich": true,
+    "show_progress": true,
+    "show_pipeline_steps": true
+  },
+  "history_path": "local_dev/chat_history.json",
+  "system_prompt": "You are a helpful AI assistant with vision capabilities."
+}
