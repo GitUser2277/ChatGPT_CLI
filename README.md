@@ -1,4 +1,4 @@
-# ChatGPT CLI
+# ChatGPT CLI: What if AI ran on your computer—no internet, 100% private?
 
 Local-first CLI assistant that pairs GPT-OSS-20B (served through LM Studio) with Google's Gemma 3n vision model running on Apple's MLX stack. The goal is to show that a compelling multimodal workflow can live entirely on-device—no data center, no telemetry—while staying accessible from a terminal.
 
@@ -208,3 +208,8 @@ The current implementation is a prototype, but it demonstrates the path toward t
 - **Gemma download** – Set `HF_HOME` if you want a custom cache path. The CLI will fall back to OCR-only summaries when the model is unavailable.
 - **Tesseract missing** – Install via Homebrew or your package manager; without it the pipeline still runs but loses text extraction.
 - **Rich missing** – The CLI falls back to plain text output, so install `rich` for the best experience.
+
+## License
+
+This project is licensed under the MIT License. See the `LICENSE` file
+for details.
